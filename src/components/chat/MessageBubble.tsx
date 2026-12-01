@@ -6,16 +6,7 @@ function MessageBody({ m }: { m: Message }) {
     case "text":
       return <p className="whitespace-pre-wrap break-words">{m.text}</p>;
     case "image":
-      if (m.mediaStatus === "pending")
-        return <div className="flex h-40 w-56 animate-pulse items-center justify-center rounded-lg bg-zinc-200 text-xs text-zinc-500">กำลังดาวน์โหลดรูป…</div>;
-      if (m.mediaStatus === "failed")
-        return <div className="flex h-40 w-56 items-center justify-center rounded-lg bg-rose-50 text-xs text-rose-600">โหลดรูปไม่สำเร็จ</div>;
-      return m.mediaUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={m.mediaUrl} alt="รูปจากลูกค้า" className="max-h-72 w-56 rounded-lg object-cover" />
-      ) : (
-        <div className="flex h-40 w-56 items-center justify-center rounded-lg bg-gradient-to-br from-zinc-200 to-zinc-300 text-xs text-zinc-600">🖼 รูปภาพ</div>
-      );
+      return <div className="flex h-40 w-56 items-center justify-center rounded-lg bg-gradient-to-br from-zinc-200 to-zinc-300 text-xs text-zinc-600">🖼 รูปภาพ</div>;
     case "sticker":
       return <div className="text-5xl leading-none">🧸</div>;
     case "location": {
@@ -32,34 +23,16 @@ function MessageBody({ m }: { m: Message }) {
   }
 }
 
-function SendState({ m, onRetry }: { m: Message; onRetry?: () => void }) {
+function SendState({ m }: { m: Message }) {
   if (m.direction !== "out") return null;
   if (m.sendStatus === "queued") return <span className="text-zinc-400">กำลังส่ง…</span>;
-  if (m.sendStatus === "failed")
-    return (
-      <span className="text-rose-600">
-        ส่งไม่สำเร็จ{" "}
-        <button onClick={onRetry} className="font-medium underline underline-offset-2 hover:text-rose-700">
-          ส่งใหม่
-        </button>
-      </span>
-    );
+  if (m.sendStatus === "failed") return <span className="text-rose-600">ส่งไม่สำเร็จ</span>;
   return <span className="text-zinc-400">ส่งแล้ว</span>;
 }
 
-export function MessageBubble({ m, senderName, onRetry }: { m: Message; senderName?: string; onRetry?: () => void }) {
+export function MessageBubble({ m, senderName }: { m: Message; senderName?: string }) {
   const out = m.direction === "out";
-  const bare = m.type === "sticker" || (m.type === "image" && !m.isUnsent);
-
-  if (m.isUnsent) {
-    return (
-      <div className={`flex ${out ? "justify-end" : "justify-start"}`}>
-        <div className="rounded-2xl border border-dashed border-zinc-300 px-3 py-2 text-sm italic text-zinc-400">
-          ลูกค้ายกเลิกข้อความนี้ · {formatTime(m.createdAt)}
-        </div>
-      </div>
-    );
-  }
+  const bare = m.type === "sticker" || m.type === "image";
 
   return (
     <div className={`flex flex-col ${out ? "items-end" : "items-start"}`}>
@@ -79,7 +52,7 @@ export function MessageBubble({ m, senderName, onRetry }: { m: Message; senderNa
           <MessageBody m={m} />
         </div>
         <div className={`flex shrink-0 flex-col pb-0.5 text-[11px] leading-tight ${out ? "items-end" : "items-start"}`}>
-          <SendState m={m} onRetry={onRetry} />
+          <SendState m={m} />
           <span className="text-zinc-400">{formatTime(m.createdAt)}</span>
         </div>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef } from "react";
-import type { Admin, Conversation, ConversationStatus, Message } from "@/types/chat";
+import type { Conversation, Message } from "@/types/chat";
 import { dayKey, formatDayDivider } from "@/lib/format";
 import { Avatar } from "./Avatar";
 import { MessageBubble } from "./MessageBubble";
@@ -14,19 +14,13 @@ interface Props {
   /** ยังมีข้อความเก่ากว่านี้ให้โหลด */
   hasOlder: boolean;
   onLoadOlder: () => void;
-  admins: Admin[];
   onBack: () => void;
   onSend: (text: string) => void;
-  onRetry: (messageId: string) => void;
-  onStatusChange: (status: ConversationStatus) => void;
-  onAssign: (adminId: string | null) => void;
-  onToggleInfo: () => void;
 }
 
-export function ChatWindow({ conversation, messages, loadingMessages, hasOlder, onLoadOlder, admins, onBack, onSend, onRetry, onStatusChange, onAssign, onToggleInfo }: Props) {
+export function ChatWindow({ conversation, messages, loadingMessages, hasOlder, onLoadOlder, onBack, onSend }: Props) {
   const bottomRef = useRef<HTMLDivElement>(null);
   const name = conversation.contact.displayName ?? "ไม่ทราบชื่อ";
-  const adminName = (id: string | null) => admins.find((a) => a.id === id)?.name;
 
   // เลื่อนลงล่างเมื่อเปลี่ยนห้อง/มีข้อความใหม่ท้ายสุด (โหลดข้อความเก่าด้านบนไม่ต้องเลื่อน)
   const lastId = messages.at(-1)?.id;
@@ -73,7 +67,7 @@ export function ChatWindow({ conversation, messages, loadingMessages, hasOlder, 
                   <span className="rounded-full bg-zinc-200/70 px-3 py-0.5 text-xs text-zinc-600">{formatDayDivider(m.createdAt)}</span>
                 </div>
               )}
-              <MessageBubble m={m} senderName={adminName(m.senderAdminId)} onRetry={() => onRetry(m.id)} />
+              <MessageBubble m={m} senderName={m.senderAdmin?.name} />
             </Fragment>
           );
         })}

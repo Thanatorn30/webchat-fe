@@ -27,9 +27,8 @@ export function createMockData(): { conversations: Conversation[]; messages: Rec
   const now = Date.now();
   const minutesAgo = (m: number) => new Date(now - m * 60_000).toISOString();
   let seq = 0;
-  const msg = (m: Omit<Message, "id" | "isUnsent"> & { isUnsent?: boolean }): Message => ({
+  const msg = (m: Omit<Message, "id">): Message => ({
     id: `m${++seq}`,
-    isUnsent: false,
     ...m,
   });
 
@@ -42,15 +41,10 @@ export function createMockData(): { conversations: Conversation[]; messages: Rec
         displayName: "สมชาย ใจดี",
         pictureUrl: null,
         isFollowing: true,
-        followedAt: minutesAgo(60 * 24 * 12),
-        unfollowedAt: null,
         createdAt: minutesAgo(60 * 24 * 12),
       },
-      status: "open",
-      assignedAdminId: "a1",
       lastMessageAt: minutesAgo(2),
       lastMessagePreview: "ขอใบเสนอราคาแพ็กเกจรายปีได้ไหมครับ",
-      unreadCount: 2,
     },
     {
       id: "c2",
@@ -60,15 +54,10 @@ export function createMockData(): { conversations: Conversation[]; messages: Rec
         displayName: "Nok Bakery",
         pictureUrl: null,
         isFollowing: true,
-        followedAt: minutesAgo(60 * 24 * 40),
-        unfollowedAt: null,
         createdAt: minutesAgo(60 * 24 * 40),
       },
-      status: "open",
-      assignedAdminId: null,
       lastMessageAt: minutesAgo(18),
       lastMessagePreview: "[รูปภาพ]",
-      unreadCount: 1,
     },
     {
       id: "c3",
@@ -78,15 +67,10 @@ export function createMockData(): { conversations: Conversation[]; messages: Rec
         displayName: "วิภา ร.",
         pictureUrl: null,
         isFollowing: true,
-        followedAt: minutesAgo(60 * 24 * 3),
-        unfollowedAt: null,
         createdAt: minutesAgo(60 * 24 * 3),
       },
-      status: "pending",
-      assignedAdminId: "a2",
       lastMessageAt: minutesAgo(95),
       lastMessagePreview: "ได้ค่ะ เดี๋ยวลองดูก่อนนะคะ",
-      unreadCount: 0,
     },
     {
       id: "c4",
@@ -96,15 +80,10 @@ export function createMockData(): { conversations: Conversation[]; messages: Rec
         displayName: "Krit",
         pictureUrl: null,
         isFollowing: false,
-        followedAt: minutesAgo(60 * 24 * 30),
-        unfollowedAt: minutesAgo(60 * 5),
         createdAt: minutesAgo(60 * 24 * 30),
       },
-      status: "open",
-      assignedAdminId: null,
       lastMessageAt: minutesAgo(60 * 6),
       lastMessagePreview: "ไม่สนใจแล้วครับ",
-      unreadCount: 0,
     },
     {
       id: "c5",
@@ -114,15 +93,10 @@ export function createMockData(): { conversations: Conversation[]; messages: Rec
         displayName: "ร้านกาแฟหน้าปากซอย",
         pictureUrl: null,
         isFollowing: true,
-        followedAt: minutesAgo(60 * 24 * 90),
-        unfollowedAt: null,
         createdAt: minutesAgo(60 * 24 * 90),
       },
-      status: "closed",
-      assignedAdminId: "a1",
       lastMessageAt: minutesAgo(60 * 26),
       lastMessagePreview: "ขอบคุณมากครับ 🙏",
-      unreadCount: 0,
     },
   ];
 
@@ -138,13 +112,13 @@ export function createMockData(): { conversations: Conversation[]; messages: Rec
     ],
     c2: [
       msg({ conversationId: "c2", direction: "in", senderAdminId: null, type: "text", text: "สลิปโอนเงินค่ะ", createdAt: minutesAgo(20) }),
-      msg({ conversationId: "c2", direction: "in", senderAdminId: null, type: "image", text: null, mediaStatus: "ready", mediaUrl: null, createdAt: minutesAgo(19) }),
-      msg({ conversationId: "c2", direction: "in", senderAdminId: null, type: "image", text: null, mediaStatus: "pending", createdAt: minutesAgo(18) }),
+      msg({ conversationId: "c2", direction: "in", senderAdminId: null, type: "image", text: null, createdAt: minutesAgo(19) }),
+      msg({ conversationId: "c2", direction: "in", senderAdminId: null, type: "image", text: null, createdAt: minutesAgo(18) }),
     ],
     c3: [
       msg({ conversationId: "c3", direction: "in", senderAdminId: null, type: "text", text: "ทดลองใช้ฟรีกี่วันคะ", createdAt: minutesAgo(120) }),
       msg({ conversationId: "c3", direction: "out", senderAdminId: "a2", type: "text", text: "ทดลองได้ 14 วันค่ะ ไม่ต้องผูกบัตร", sendStatus: "sent", createdAt: minutesAgo(110) }),
-      msg({ conversationId: "c3", direction: "in", senderAdminId: null, type: "text", text: "ขอโทษค่ะ พิมพ์ผิดห้อง", isUnsent: true, createdAt: minutesAgo(100) }),
+      msg({ conversationId: "c3", direction: "in", senderAdminId: null, type: "text", text: "ขอโทษค่ะ พิมพ์ผิดห้อง", createdAt: minutesAgo(100) }),
       msg({ conversationId: "c3", direction: "in", senderAdminId: null, type: "text", text: "ได้ค่ะ เดี๋ยวลองดูก่อนนะคะ", createdAt: minutesAgo(95) }),
     ],
     c4: [

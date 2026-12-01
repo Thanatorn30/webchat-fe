@@ -35,8 +35,3 @@ export function sendMessage(conversationId: string, text: string): Promise<Messa
     { text },
   );
 }
-
-/** POST /api/messages/:messageId/retry — ส่งซ้ำข้อความที่ sendStatus = failed */
-export function retryMessage(messageId: string): Promise<Message> {
-  return api.post<Message>(`/messages/${encodeURIComponent(messageId)}/retry`);
-}

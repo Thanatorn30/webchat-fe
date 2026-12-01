@@ -22,10 +22,6 @@ export function formatTime(iso: string): string {
   return timeFmt.format(new Date(iso));
 }
 
-export function formatDate(iso: string | null): string {
-  return iso ? dateFmt.format(new Date(iso)) : "-";
-}
-
 /** หัวคั่นวันในห้องแชต */
 export function formatDayDivider(iso: string): string {
   const d = new Date(iso);

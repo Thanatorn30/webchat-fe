@@ -9,7 +9,6 @@ import type { Contact, Conversation, Message } from "@/types/chat";
 export interface RealtimeEvents {
   "message.created": (data: { conversationId: string; message: Message }) => void;
   "message.updated": (data: { conversationId: string; message: Message }) => void;
-  "message.deleted": (data: { conversationId: string; messageId: string }) => void;
   "conversation.updated": (data: { conversation: Conversation }) => void;
   "contact.updated": (data: { contact: Contact }) => void;
 }
